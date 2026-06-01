@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Tafti's Pain Spine Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --border: #1e1e2e;
+    --accent: #00e5b4;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --card-bg: #13131f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,229,180,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,180,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+  header { padding: 4rem 0 3rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem; }
+  .header-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.75rem; }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--text); }
+  h1 span { color: var(--accent); }
+  .subtitle { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); max-width: 360px; line-height: 1.6; }
+  .header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; }
+  .count-badge { font-family: 'DM Mono', monospace; font-size: 3rem; font-weight: 500; color: var(--text); line-height: 1; }
+  .count-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 4rem; }
+  .case-card { background: var(--card-bg); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; transition: background 0.15s; position: relative; overflow: hidden; }
+  .case-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform 0.2s; transform-origin: bottom; }
+  .case-card:hover { background: #161624; }
+  .case-card:hover::before { transform: scaleY(1); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .case-number { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; background: rgba(0,229,180,0.06); border: 1px solid rgba(0,229,180,0.15); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .case-id { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); word-break: break-all; text-align: right; line-height: 1.5; }
+  .case-link { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-size: 0.85rem; color: var(--text); font-weight: 400; padding: 0.65rem 0.9rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 5px; transition: all 0.15s; }
+  .case-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,180,0.05); }
+  .case-link .arrow { margin-left: auto; font-size: 0.7rem; opacity: 0.4; transition: opacity 0.15s, transform 0.15s; }
+  .case-link:hover .arrow { opacity: 1; transform: translateX(3px); }
+  .case-link .icon { width: 18px; height: 18px; opacity: 0.5; flex-shrink: 0; }
+  .set-divider { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 0.75rem; margin: 2.5rem 0 1.5rem; }
+  .set-divider::after { content: ''; flex: 1; height: 1px; background: rgba(0,229,180,0.2); }
+  footer { border-top: 1px solid var(--border); padding: 2rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .footer-text { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .footer-badge { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 0.1em; border: 1px solid rgba(0,229,180,0.2); padding: 4px 10px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <p class="eyebrow">Dr. Tafti</p>
+        <h1>Dr. Tafti's Pain<br><span>Spine Cases</span></h1>
+        <p class="subtitle">40 pain spine radiology cases across two sets. Open each case in the PACSbin DICOM viewer.</p>
+      </div>
+      <div class="header-meta">
+        <div class="count-badge">40</div>
+        <div class="count-label">Total Cases</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-label">All Cases</div>
+
+  <div class="set-divider">Case Set 1 — 30 cases</div>
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 01</span><span class="case-id">bkH9j6jS_o</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/bkH9j6jS_o" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 02</span><span class="case-id">WJL6I2lPn2</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/WJL6I2lPn2" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 03</span><span class="case-id">bJ41dhlvn2</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/bJ41dhlvn2" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 04</span><span class="case-id">l_lVJFmbPqJT</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_lVJFmbPqJT" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 05</span><span class="case-id">-ysK1DnlTj</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-ysK1DnlTj" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 06</span><span class="case-id">ZyXpb9keI2</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/ZyXpb9keI2" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 07</span><span class="case-id">l_jPGf5Ju1sp</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_jPGf5Ju1sp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 08</span><span class="case-id">l_wM6AVJY7HM</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_wM6AVJY7HM" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 09</span><span class="case-id">WyPz2N436o</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/WyPz2N436o" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 10</span><span class="case-id">-JgC735rhas</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-JgC735rhas" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 11</span><span class="case-id">-yoBGT_733</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-yoBGT_733" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 12</span><span class="case-id">-y05rhDG62</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-y05rhDG62" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 13</span><span class="case-id">Z17b0U3e6i</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/Z17b0U3e6i" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 14</span><span class="case-id">l_PPhbjW3k70</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_PPhbjW3k70" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 15</span><span class="case-id">l_0FgAeVNlVo</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_0FgAeVNlVo" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 16</span><span class="case-id">WyhOXwJO0o</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/WyhOXwJO0o" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 17</span><span class="case-id">-JBQWxpaAi</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-JBQWxpaAi" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 18</span><span class="case-id">l_PCJsYCLHHm</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_PCJsYCLHHm" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 19</span><span class="case-id">-1LXi8nxpi</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/-1LXi8nxpi" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 20</span><span class="case-id">WyWjH2U2To</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/WyWjH2U2To" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 21</span><span class="case-id">l_0KZR31HFFa</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_0KZR31HFFa" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 22</span><span class="case-id">b1o05nDG6n</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/b1o05nDG6n" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 23</span><span class="case-id">l_Vzqgn8ZU3k</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_Vzqgn8ZU3k" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 24</span><span class="case-id">l_77LsfiKHM7</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_77LsfiKHM7" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 25</span><span class="case-id">l_jyrAuvfNbS</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_jyrAuvfNbS" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 26</span><span class="case-id">ZJvPVJa6Aj</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/ZJvPVJa6Aj" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 27</span><span class="case-id">W1pylihZIh</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/W1pylihZIh" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 28</span><span class="case-id">l_1n4VnAOkr9</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_1n4VnAOkr9" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 29</span><span class="case-id">l_gJQcy4440c</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_gJQcy4440c" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 30</span><span class="case-id">l_2sdU61M9er</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_2sdU61M9er" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="set-divider">Case Set 2 — 10 cases</div>
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 31</span><span class="case-id">l_VFYLTbn5LZ</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_VFYLTbn5LZ" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 32</span><span class="case-id">l_iBkpfzgfe3</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_iBkpfzgfe3" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 33</span><span class="case-id">l_i1G2HPpLYs</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_i1G2HPpLYs" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 34</span><span class="case-id">l_FgMzAjC7cO</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_FgMzAjC7cO" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 35</span><span class="case-id">l_ESzamY68nI</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_ESzamY68nI" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 36</span><span class="case-id">l_F9yg67o1bu</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_F9yg67o1bu" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 37</span><span class="case-id">l_40EiDIBw5a</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_40EiDIBw5a" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 38</span><span class="case-id">l_Mn7Sk87JHn</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_Mn7Sk87JHn" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 39</span><span class="case-id">l_Rh1Q6HsnTL</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_Rh1Q6HsnTL" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+    <div class="case-card">
+      <div class="card-top"><span class="case-number">CASE 40</span><span class="case-id">l_z2C0f0J9Ut</span></div>
+      <a class="case-link" href="https://pacsbin.com/viewer/case/l_z2C0f0J9Ut" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3"/></svg>Open in PACSbin<span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-text">Dr. Tafti &nbsp;·&nbsp; Pain Spine Cases &nbsp;·&nbsp; PACSbin viewer</span>
+    <span class="footer-badge">40 cases</span>
+  </footer>
+</div>
+</body>
+</html>
